@@ -3,52 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ArcadeNova - Free Browser Games</title>
+<title>Sky Flapper - ArcadeNova</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#0b0e14;color:#fff}
+body{margin:0;font-family:sans-serif;background:#0b0e14;color:#fff;text-align:center}
 header{display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:#151b26;border-bottom:1px solid #232d3f}
 .logo{font-size:24px;font-weight:bold;color:#fff;text-decoration:none}
 .logo span{color:#00d2ff}
 .btn{background:#ff9f1c;color:#000;padding:8px 18px;border-radius:20px;text-decoration:none;font-weight:bold}
-.wrap{max-width:1100px;margin:auto;padding:20px}
-.ad{border:1px dashed #334155;padding:20px;text-align:center;color:#94a3b8;margin:15px 0;border-radius:8px}
+.wrap{max-width:900px;margin:auto;padding:20px}
+.ad{border:1px dashed #334155;padding:20px;color:#94a3b8;margin:15px 0;border-radius:8px}
 .box{background:#151b26;padding:15px;border-radius:12px;border:1px solid #232d3f}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;text-align:left}
 .fs{background:#00d2ff;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer}
 .screen{width:100%;max-width:800px;aspect-ratio:4/3;margin:auto;background:#000}
 iframe{width:100%;height:100%;border:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;margin-top:20px}
-.card{background:#151b26;border:1px solid #232d3f;border-radius:10px;overflow:hidden;cursor:pointer}
-.card.active,.card:hover{border-color:#00d2ff}
-.thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:42px;background:#1e293b}
-.info{padding:12px;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
 <a href="#" class="logo">ARCADE<span>NOVA</span></a>
-<a href="https://buymeacoffee.com" target="_blank" class="btn">Support Developer</a>
+<a href="https://buymeacoffee.com" target="_blank" class="btn">☕ Support Developer</a>
 </header>
 <div class="wrap">
 <div class="ad">Ad Space 1 (Adsterra / AdSense)</div>
-<div class="box" id="pbox">
+<div class="box">
 <div class="top">
-<div><b id="gtitle" style="color:#00d2ff;font-size:20px">Sky Flapper</b><div id="gctrl" style="font-size:13px;color:#94a3b8">Click, Tap or Space to Fly</div></div>
+<div><b style="color:#00d2ff;font-size:20px">Sky Flapper</b><div style="font-size:13px;color:#94a3b8">Click, Tap or Space to Fly</div></div>
 <button class="fs" onclick="fs()">Fullscreen</button>
 </div>
-<div class="screen" id="gbox"><iframe id="gf" src="oyun1/index.html" allowfullscreen></iframe></div>
+<div class="screen" id="gbox"><iframe src="oyun1/index.html" allowfullscreen></iframe></div>
 </div>
 <div class="ad">Ad Space 2 (Adsterra / AdSense)</div>
-<div class="grid">
-<div class="card active" onclick="play(this,'oyun1/index.html','Sky Flapper','Click, Tap or Space to Fly')"><div class="thumb">🐦</div><div class="info">Sky Flapper</div></div>
-<div class="card" onclick="play(this,'oyun2/index.html','Space Defender','Move Mouse/Touch • Auto-Fire')"><div class="thumb">🚀</div><div class="info">Space Defender</div></div>
-<div class="card" onclick="play(this,'oyun3/index.html','Neon Brick','Move Paddle with Mouse or Touch')"><div class="thumb">🧱</div><div class="info">Neon Brick Breaker</div></div>
-<div class="card" onclick="play(this,'oyun4/index.html','Zombie Survivor','WASD / Touch to Move • Auto-Aim')"><div class="thumb">🧟</div><div class="info">Zombie Survivor</div></div>
-<div class="card" onclick="play(this,'oyun5/index.html','FUT','2 Player Football')"><div class="thumb">⚽</div><div class="info">FUT</div></div>
-</div>
 </div>
 <script>
-function play(el,u,t,c){document.getElementById('gf').src=u;document.getElementById('gtitle').innerText=t;document.getElementById('gctrl').innerText=c;document.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));el.classList.add('active');document.getElementById('pbox').scrollIntoView({behavior:'smooth'})}
 function fs(){var e=document.getElementById('gbox');if(e.requestFullscreen)e.requestFullscreen();else if(e.webkitRequestFullscreen)e.webkitRequestFullscreen()}
 </script>
 </body>
