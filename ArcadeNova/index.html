@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArcadeNova - Play Free Online Browser Games</title>
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --bg-card: #151b26;
+            --accent: #00d2ff;
+            --accent-hover: #00a8cc;
+            --donate: #ff9f1c;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        
+        header {
+            background: rgba(21, 27, 38, 0.95);
+            border-bottom: 1px solid #232d3f;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: 1px; color: var(--text-main); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        .donate-btn {
+            background: linear-gradient(135deg, #ff9f1c, #ffbf69);
+            color: #0b0e14;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .donate-btn:hover { transform: scale(1.05); }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+        .ad-banner {
+            background: #111620;
+            border: 1px dashed #2d3748;
+            border-radius: 10px;
+            min-height: 90px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .player-section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #232d3f;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .game-title { font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+        .controls-info { color: var(--text-muted); font-size: 0.9rem; }
+        .fullscreen-btn {
+            background: var(--accent);
+            color: #0b0e14;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .fullscreen-btn:hover { background: var(--accent-hover); }
+
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 4 / 3;
+            margin: 0 auto;
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #232d3f;
+        }
+        iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        .section-title { font-size: 1.3rem; margin-bottom: 15px; border-left: 4px solid var(--accent); padding-left: 12px; }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .game-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #232d3f;
+            cursor: pointer;
+            transition: transform 0.25s, border-color 0.25s;
+        }
+        .game-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .game-card.active { border: 2px solid var(--accent); }
+        .card-thumb {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .card-body { padding: 15px; }
+        .card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; }
+        .card-tag {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #080a0f;
+            border-top: 1px solid #232d3f;
+            padding: 30px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        footer a { color: var(--accent); text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">ARCADE<span>NOVA</span></a>
+    <a href="https://buymeacoffee.com" target="_blank" class="donate-btn">☕ Support Developer</a>
+</header>
+
+<div class="container">
+    <div class="ad-banner">
+        Advertisement Space (728x90 Banner) - Ready for AdSense / Adsterra
+    </div>
+
+    <section class="player-section" id="playerBox">
+        <div class="player-header">
+            <div>
+                <div class="game-title" id="currentTitle">Sky Flapper</div>
+                <div class="controls-info" id="currentControls">Controls: Click, Tap or Press Space to Fly</div>
+            </div>
+            <button class="fullscreen-btn" onclick="goFullscreen()">⛶ Fullscreen</button>
+        </div>
+
+        <div class="iframe-wrapper" id="gameContainer">
+            <iframe id="gameFrame" src="oyun1/index.html" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <div class="ad-banner">
+        Advertisement Space (Responsive Banner) - Ready for AdSense / Adsterra
+    </div>
+
+    <h2 class="section-title">All Free Browser Games</h2>
+    <div class="games-grid">
+        
+        <div class="game-card active" onclick="loadGame(this, 'oyun1/index.html', 'Sky Flapper', 'Click, Tap or Press Space to Fly')">
+            <div class="card-thumb" style="background: linear-gradient(135deg, #2b86c5, #784ba0);">🐦</div>
+            <div class="card-body">
+                <div class="card-title">Sky Flapper</div>
+                <span class="card-tag">Arcade • Endless</span>
+            </div>
+        </div>
+
+        <div class="game-card" onclick="loadGame(this, 'oyun2/index.html', 'Space Defender Hardcore', 'Move with Mouse/Touch • Auto-Fire Enabled')">
+            <div class="card-thumb" style="background: linear-gradient(135deg, #0f2027, #2c5364);">🚀</div>
+            <div class="card-body">
+                <div class="card-title">Space Defender</div>
+                <span class="card-tag">Action • Boss Fights</span>
+            </div>
+        </div>
+
+        <div class="game-card" onclick="loadGame(this, 'oyun3/index.html', 'Neon Brick Breaker', 'Move Paddle with Mouse, Touch or Arrow Keys')">
+            <div class="card-thumb" style="background: linear-gradient(135deg, #ff0844, #ffb199);">🧱</div>
+            <div class="card-body">
+                <div class="card-title">Neon Brick Breaker</div>
+                <span class="card-tag">Neon • Retro</span>
+            </div>
+        </div>
+
+        <div class="game-card" onclick="loadGame(this, 'oyun4/index.html', 'Zombie Survivor', 'WASD / Touch to Move • Auto-Aim & Shoot')">
+            <div class="card-thumb" style="background: linear-gradient(135deg, #134e5e, #71b280);">🧟</div>
+            <div class="card-body">
+                <div class="card-title">Zombie Survivor</div>
+                <span class="card-tag">Survival • Shooter</span>
+            </div>
+        </div>
+
+        <div class="game-card" onclick="loadGame(this, 'oyun5/index.html', 'FUT', '2 Player Football • Touch & Desktop Controls')">
+            <div class="card-thumb" style="background: linear-gradient(135deg, #11998e, #38ef7d);">⚽</div>
+            <div class="card-body">
+                <div class="card-title">FUT</div>
+                <span class="card-tag">Sports • 2 Player</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 ArcadeNova Games. All games are original browser titles playable on PC and Mobile.</p>
+    <p style="margin-top: 8px;">
+        <a href="#privacy" onclick="alert('Privacy Policy: We use standard cookies and third-party ad networks (Google AdSense / Adsterra) to keep all games 100% free.')">Privacy Policy</a> | 
+        <a href="#contact" onclick="alert('Contact: developer@arcadenova.com')">Contact</a>
+    </p>
+</footer>
+
+<script>
+function loadGame(card, url, title, controls) {
+    document.getElementById('gameFrame').src = url;
+    document.getElementById('currentTitle').innerText = title;
+    document.getElementById('currentControls').innerText = 'Controls: ' + controls;
+    document.querySelectorAll('.game-card').forEach(function(c) { c.classList.remove('active'); });
+    card.classList.add('active');
+    document.getElementById('playerBox').scrollIntoView({ behavior: 'smooth' });
+}
+function goFullscreen() {
+    var elem = document.getElementById('gameContainer');
+    if (elem.requestFullscreen) { elem.requestFullscreen(); }
+    else if (elem.webkitRequestFullscreen) { elem.webkitRequestFullscreen(); }
+}
+</script>
+
+</body>
+</html>
